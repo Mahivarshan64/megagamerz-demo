@@ -32,6 +32,7 @@ export function updateRouteMeta(path) {
 
 /**
  * Injects LocalBusiness JSON-LD structured data built strictly from CONFIG.
+ * No email, price range or coordinates are published because none were supplied.
  */
 export function injectLocalBusinessSchema() {
   const script = document.getElementById('json-ld');
@@ -43,8 +44,6 @@ export function injectLocalBusinessSchema() {
     name: CONFIG.brand.name,
     description: CONFIG.brand.heroSummary,
     telephone: CONFIG.contact.phone,
-    email: CONFIG.contact.email,
-    priceRange: '₹₹',
     address: {
       '@type': 'PostalAddress',
       streetAddress: CONFIG.location.address,
@@ -53,23 +52,12 @@ export function injectLocalBusinessSchema() {
       postalCode: CONFIG.location.postalCode,
       addressCountry: CONFIG.location.country
     },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: CONFIG.location.coordinates.lat,
-      longitude: CONFIG.location.coordinates.lng
-    },
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
-        opens: '11:00',
-        closes: '23:00'
-      },
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Friday', 'Saturday'],
-        opens: '11:00',
-        closes: '01:00'
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        opens: '00:00',
+        closes: '23:59'
       }
     ],
     aggregateRating: {

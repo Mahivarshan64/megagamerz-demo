@@ -1,22 +1,17 @@
-import { CONFIG, getArenaLiveStatus, buildWhatsAppUrl } from '../config.js';
+import { CONFIG, getArenaLiveStatus } from '../config.js';
 
 export function renderHome(root) {
   const status = getArenaLiveStatus();
-  const quickWa = buildWhatsAppUrl(
-    `Hi ${CONFIG.brand.shortName}! I'd like to book a gaming slot today at ${CONFIG.location.area}.`
-  );
-
-  const pc = CONFIG.devices.find((d) => d.id === 'pc');
-  const consoleBay = CONFIG.devices.find((d) => d.id === 'console');
-  const vr = CONFIG.devices.find((d) => d.id === 'vr');
-  const racing = CONFIG.devices.find((d) => d.id === 'racing');
+  const waHref = CONFIG.contact.whatsappHref;
+  const ask = CONFIG.priceLabel;
+  const [pc, ps5, racing] = CONFIG.devices;
 
   root.innerHTML = `
     <!-- Hero Section -->
     <section class="hero-section" data-controller-section="home">
       <div class="shell hero-layout">
         <div class="hero-copy">
-          <h1 class="hero-title">${CONFIG.brand.shortName}</h1>
+          <h1 class="hero-title">${CONFIG.brand.heroTitleHtml}</h1>
           <p class="hero-tagline">${CONFIG.brand.tagline}</p>
 
           <button id="tilt-permission-btn" class="tilt-inline-link" type="button" hidden>
@@ -31,27 +26,27 @@ export function renderHome(root) {
           <p class="section-lead">${CONFIG.brand.heroSummary}</p>
 
           <div class="hero-actions">
-            <a href="/book" class="btn btn-primary hero-book-btn" data-link>
+            <a href="${waHref}" class="btn btn-primary hero-book-btn" target="_blank" rel="noopener noreferrer">
               <span class="nav-glyph glyph-cross" aria-hidden="true"></span>
-              <span>Book a slot</span>
+              <span>Book a slot on WhatsApp</span>
             </a>
-            <a href="${CONFIG.contact.phoneHref}" class="btn btn-ghost" aria-label="Call ${CONFIG.brand.name}">
-              <span>Call</span>
+            <a href="/rates" class="btn btn-ghost" data-link>
+              <span>Slot finder</span>
             </a>
           </div>
 
-          <div class="hero-meta-strip" aria-label="Arena highlights">
+          <div class="hero-meta-strip" aria-label="Highlights">
             <div class="meta-datum">
-              <span class="meta-datum-val">${pc.count}</span>
-              <span class="meta-datum-key">PCs</span>
+              <span class="meta-datum-val">24h</span>
+              <span class="meta-datum-key">Open daily</span>
             </div>
             <div class="meta-datum">
-              <span class="meta-datum-val">0${consoleBay.count}</span>
-              <span class="meta-datum-key">Console bays</span>
+              <span class="meta-datum-val">${CONFIG.reviews.rating}</span>
+              <span class="meta-datum-key">Google rating</span>
             </div>
             <div class="meta-datum">
-              <span class="meta-datum-val">0${vr.count} + 0${racing.count}</span>
-              <span class="meta-datum-key">VR + racing</span>
+              <span class="meta-datum-val">${CONFIG.reviews.count}</span>
+              <span class="meta-datum-key">Google reviews</span>
             </div>
           </div>
         </div>
@@ -69,33 +64,33 @@ export function renderHome(root) {
         <div class="band-rail hud-frame interactive-surface">
           <div class="section-tag-row">
             <span class="section-glyph glyph-triangle" aria-hidden="true"></span>
-            <span>Rates and passes</span>
+            <span>Rates and slot finder</span>
           </div>
-          <h2 class="section-title--md" style="margin-top:13px;">Honest hourly rates. Live slot pricing.</h2>
+          <h2 class="section-title--md" style="margin-top:13px;">Rates on WhatsApp. Slot finder built in.</h2>
           <p class="section-lead" style="margin-top:13px;">
-            Walk in for an hour or lock in a 5-hour grind pack. Members skip the evening queue automatically.
+            Pick PC, PS5 or the racing simulator, then message us for current rates and open slots.
           </p>
           <ul class="teaser-list">
             <li>
-              <span class="teaser-list-label">${pc.name} (${pc.count} seats)</span>
-              <span class="teaser-list-val">${pc.rateLabel} · ${pc.packLabel}</span>
+              <span class="teaser-list-label">${pc.name}</span>
+              <span class="teaser-list-val">${ask}</span>
             </li>
             <li>
-              <span class="teaser-list-label">${consoleBay.name} (${consoleBay.count} bays)</span>
-              <span class="teaser-list-val">${consoleBay.rateLabel} (up to 4)</span>
+              <span class="teaser-list-label">${ps5.name}</span>
+              <span class="teaser-list-val">${ask}</span>
             </li>
             <li>
-              <span class="teaser-list-label">${vr.name} / ${racing.name}</span>
-              <span class="teaser-list-val">₹200 (30m) / ₹150 (20m)</span>
+              <span class="teaser-list-label">${racing.name}</span>
+              <span class="teaser-list-val">${ask}</span>
             </li>
             <li>
-              <span class="teaser-list-label">${CONFIG.nightPass.name}</span>
-              <span class="teaser-list-val">₹${CONFIG.nightPass.price} · Fri &amp; Sat</span>
+              <span class="teaser-list-label">${CONFIG.lateNight.name}</span>
+              <span class="teaser-list-val">${ask}</span>
             </li>
           </ul>
           <div style="display:flex; flex-wrap:wrap; gap:13px;">
             <a href="/rates" class="btn btn-primary" data-link>Open slot finder</a>
-            <a href="${quickWa}" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">WhatsApp desk</a>
+            <a href="${waHref}" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">WhatsApp desk</a>
           </div>
         </div>
       </div>
@@ -112,24 +107,24 @@ export function renderHome(root) {
         <div class="band-rail band-rail--right hud-frame interactive-surface">
           <div class="section-tag-row">
             <span class="section-glyph glyph-square" aria-hidden="true"></span>
-            <span>Arena setup</span>
+            <span>The setup</span>
           </div>
-          <h2 class="section-title--md" style="margin-top:13px;">Tuned like an esports stage, not a backroom.</h2>
+          <h2 class="section-title--md" style="margin-top:13px;">High-refresh PCs, PS5 and a racing sim.</h2>
           <p class="section-lead" style="margin-top:13px;">
-            Every rig runs on 1 Gbps fiber with calibrated 240Hz panels, plus acoustic console bays, a 6-seat linked sim grid, streaming booth, and shake counter.
+            Three zones in Electronic City. Scroll to pull the controller apart into the layers of the setup.
           </p>
           <ul class="teaser-list">
             <li>
-              <span class="teaser-list-label">Competitive PC floor</span>
-              <span class="teaser-list-val">24 RTX rigs · 240Hz IPS</span>
+              <span class="teaser-list-label">PC zone</span>
+              <span class="teaser-list-val">High-refresh PCs</span>
             </li>
             <li>
-              <span class="teaser-list-label">Direct-drive sim grid</span>
-              <span class="teaser-list-val">6 linked cockpits</span>
+              <span class="teaser-list-label">PS5 zone</span>
+              <span class="teaser-list-val">Console play</span>
             </li>
             <li>
-              <span class="teaser-list-label">Creator &amp; fuel support</span>
-              <span class="teaser-list-val">Stream booth + shakes bar</span>
+              <span class="teaser-list-label">Racing simulator</span>
+              <span class="teaser-list-val">Sim racing</span>
             </li>
           </ul>
           <div style="display:flex; flex-wrap:wrap; gap:13px;">
@@ -151,29 +146,29 @@ export function renderHome(root) {
         <div class="band-rail hud-frame interactive-surface">
           <div class="section-tag-row">
             <span class="section-glyph glyph-circle" aria-hidden="true"></span>
-            <span>Events and finals</span>
+            <span>Squad sessions</span>
           </div>
-          <h2 class="section-title--md" style="margin-top:13px;">${CONFIG.events.nextTournament.prizePool} on the line every Friday.</h2>
+          <h2 class="section-title--md" style="margin-top:13px;">Squad sessions and late-night slots.</h2>
           <p class="section-lead" style="margin-top:13px;">
-            ${CONFIG.events.nextTournament.dayLabel}. Plus late-night LAN rows, birthday squad takeovers, and Coimbatore college scrim blocks.
+            ${CONFIG.hours.summary} Message us to reserve.
           </p>
           <ul class="teaser-list">
             <li>
-              <span class="teaser-list-label">${CONFIG.events.nextTournament.title}</span>
-              <span class="teaser-list-val">${CONFIG.events.nextTournament.prizePool} pool</span>
+              <span class="teaser-list-label">Squad sessions</span>
+              <span class="teaser-list-val">Message us to reserve</span>
             </li>
             <li>
-              <span class="teaser-list-label">Slots open this week</span>
-              <span class="teaser-list-val">${CONFIG.events.nextTournament.slotsLeft} of ${CONFIG.events.nextTournament.slotsTotal} teams</span>
+              <span class="teaser-list-label">Late-night slots</span>
+              <span class="teaser-list-val">Open 24 hours</span>
             </li>
             <li>
-              <span class="teaser-list-label">Private group takeovers</span>
-              <span class="teaser-list-val">LAN · Birthdays · Colleges</span>
+              <span class="teaser-list-label">Hours</span>
+              <span class="teaser-list-val">Every day</span>
             </li>
           </ul>
           <div style="display:flex; flex-wrap:wrap; gap:13px;">
-            <a href="/events" class="btn btn-primary" data-link>Live countdown &amp; ladder</a>
-            <a href="/book" class="btn btn-ghost" data-link>Book a squad</a>
+            <a href="/events" class="btn btn-primary" data-link>Squad sessions</a>
+            <a href="${waHref}" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Book a squad</a>
           </div>
         </div>
       </div>
@@ -196,28 +191,31 @@ export function renderHome(root) {
           <p class="section-lead" style="margin-top:13px;">
             ${CONFIG.location.address}. ${CONFIG.hours.summary}
           </p>
+          <p class="mono accent-text" style="font-size:14px; margin-top:13px;">
+            Squad sessions and late-night slots — message us to reserve.
+          </p>
           <div style="display:flex; flex-wrap:wrap; gap:13px; margin-top:21px;">
-            <a href="/book" class="btn btn-primary" data-link>Book your slot now</a>
+            <a href="${waHref}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Book your slot now</a>
             <a href="${CONFIG.location.directionsUrl}" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Open directions</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Coimbatore Players Reviews Section -->
+    <!-- Testimonials (sample) + Google rating -->
     <section class="band band--solid">
       <div class="shell">
         <div class="reviews-header-row">
           <div>
             <div class="section-tag-row">
               <span class="section-glyph glyph-reticle" aria-hidden="true"></span>
-              <span>${CONFIG.location.city} regulars</span>
+              <span>${CONFIG.reviews.label}</span>
             </div>
             <h2 class="section-title--md" style="margin-top:13px;">What players say after a session.</h2>
           </div>
-          <div class="rating-readout" aria-label="Rated ${CONFIG.reviews.rating} out of 5 from ${CONFIG.reviews.count} players">
+          <div class="rating-readout" aria-label="Rated ${CONFIG.reviews.rating} out of 5 on Google from ${CONFIG.reviews.count} reviews">
             <span class="rating-score">${CONFIG.reviews.rating}</span>
-            <span class="mono muted" style="font-size:13px;">/ 5.0 · ${CONFIG.reviews.count} reviews</span>
+            <span class="mono muted" style="font-size:13px;">/ 5.0 · ${CONFIG.reviews.count} Google reviews</span>
           </div>
         </div>
 

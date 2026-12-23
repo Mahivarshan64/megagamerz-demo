@@ -8,7 +8,7 @@ import { prefersReducedMotion } from './transitions.js';
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Sculpted 3D NOCLIP Controller Engine (three.js + GSAP ScrollTrigger).
+ * Sculpted 3D Controller Engine (three.js + GSAP ScrollTrigger).
  * - Smooth modern dual-grip sculpted body with clean underside arch
  * - Recessed concave elastomer thumbsticks with procedural radial grip texture & thin Chrome rings
  * - Clearly visible machined inset D-pad in a recessed dark dish
@@ -1218,7 +1218,7 @@ export function createControllerEngine() {
             stickTarget.rightY = dy;
           }
           window.dispatchEvent(
-            new CustomEvent('noclip:stick-nudge', { detail: { x: dx, y: dy } })
+            new CustomEvent('megagamerz:stick-nudge', { detail: { x: dx, y: dy } })
           );
         }
       },
@@ -1246,7 +1246,7 @@ export function createControllerEngine() {
       stickTarget.rightX = 0;
       stickTarget.rightY = 0;
       canvasEl.style.cursor = '';
-      window.dispatchEvent(new CustomEvent('noclip:stick-nudge', { detail: { x: 0, y: 0 } }));
+      window.dispatchEvent(new CustomEvent('megagamerz:stick-nudge', { detail: { x: 0, y: 0 } }));
     };
 
     window.addEventListener('pointerup', endStickDrag);

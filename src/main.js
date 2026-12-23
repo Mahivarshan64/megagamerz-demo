@@ -38,11 +38,11 @@ function hydrateShellFromConfig() {
   if (bootBrand) bootBrand.textContent = `${CONFIG.brand.shortName} Arena HUD`;
   if (bootLoc) bootLoc.textContent = `${CONFIG.location.area} · ${CONFIG.location.city}`;
 
-  const dockCall = document.getElementById('dock-call');
+  const dockBook = document.getElementById('dock-book');
   const dockDir = document.getElementById('dock-directions');
-  if (dockCall) {
-    dockCall.href = CONFIG.contact.phoneHref;
-    dockCall.setAttribute('aria-label', `Call ${CONFIG.brand.name}`);
+  if (dockBook) {
+    dockBook.href = CONFIG.contact.whatsappHref;
+    dockBook.setAttribute('aria-label', `Book a slot with ${CONFIG.brand.name} on WhatsApp`);
   }
   if (dockDir) dockDir.href = CONFIG.location.directionsUrl;
 
@@ -53,8 +53,9 @@ function hydrateShellFromConfig() {
         <div class="footer-grid">
           <div>
             <div class="footer-brand">${CONFIG.brand.name}</div>
-            <p class="muted" style="font-size:15px;">${CONFIG.brand.tagline} ${CONFIG.hours.summary}</p>
+            <p class="muted" style="font-size:15px;">${CONFIG.brand.tagline}</p>
             <p class="mono muted" style="font-size:13px; margin-top:13px;">${CONFIG.location.address}</p>
+            <p class="mono muted" style="font-size:13px; margin-top:8px;">WhatsApp ${CONFIG.contact.phone}</p>
           </div>
           <div>
             <div class="footer-col-title">Arena navigation</div>
@@ -62,14 +63,14 @@ function hydrateShellFromConfig() {
               <li><a href="/" data-link>Lobby</a></li>
               <li><a href="/rates" data-link>Rates and slot finder</a></li>
               <li><a href="/setup" data-link>Arena setup</a></li>
-              <li><a href="/events" data-link>Events and finals</a></li>
+              <li><a href="/events" data-link>Squad sessions</a></li>
               <li><a href="/book" data-link>Book a slot</a></li>
             </ul>
           </div>
           <div>
             <div class="footer-col-title">Direct desk</div>
             <ul class="footer-links">
-              <li><a href="${CONFIG.contact.phoneHref}" aria-label="Call ${CONFIG.brand.name}">Call front desk</a></li>
+              <li><a href="${CONFIG.contact.whatsappHref}" target="_blank" rel="noopener noreferrer" aria-label="Message ${CONFIG.brand.name} on WhatsApp">WhatsApp front desk</a></li>
               <li><a href="${CONFIG.location.directionsUrl}" target="_blank" rel="noopener noreferrer">Get directions (${CONFIG.location.area})</a></li>
               <li><a href="/book" data-link>WhatsApp instant booking</a></li>
             </ul>
@@ -77,7 +78,6 @@ function hydrateShellFromConfig() {
         </div>
         <div class="footer-bottom">
           <span>${CONFIG.brand.demoNotice}</span>
-          <a class="studio-credit" href="${CONFIG.brand.studio.url}" target="_blank" rel="noopener noreferrer">${CONFIG.brand.studio.label}</a>
         </div>
       </div>
     `;
@@ -85,7 +85,7 @@ function hydrateShellFromConfig() {
 }
 
 /**
- * Live Coimbatore IST clock in the top HUD header (Geist Mono).
+ * Live IST clock in the top HUD header (Geist Mono).
  */
 function initHudClock() {
   const clockEl = document.getElementById('hud-clock');
@@ -178,7 +178,7 @@ function initBootScreen() {
   const isHome = window.location.pathname === '/' || window.location.pathname === '';
   let seen = false;
   try {
-    seen = window.sessionStorage.getItem('noclip_boot_seen') === '1';
+    seen = window.sessionStorage.getItem('megagamerz_boot_seen') === '1';
   } catch {
     seen = false;
   }
@@ -194,7 +194,7 @@ function initBootScreen() {
     if (boot.classList.contains('is-exiting')) return;
     boot.classList.add('is-exiting');
     try {
-      window.sessionStorage.setItem('noclip_boot_seen', '1');
+      window.sessionStorage.setItem('megagamerz_boot_seen', '1');
     } catch {
       // ignore
     }
@@ -235,7 +235,7 @@ function boot() {
       controller.onRouteChange(path);
       floatingImages.onRouteChange(path);
       initHudSectionEffects();
-      window.dispatchEvent(new CustomEvent('noclip:route', { detail: { path } }));
+      window.dispatchEvent(new CustomEvent('megagamerz:route', { detail: { path } }));
     }
   });
 }

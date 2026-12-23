@@ -1,6 +1,6 @@
-# IMAGE_PROMPTS — NOCLIP Esports Lounge (Nano Banana Guide)
+# IMAGE_PROMPTS — MegaGamerz E-City (Nano Banana Guide)
 
-All 15 floating HUD and zone images are color-graded to match the NOCLIP palette:
+All 15 floating HUD and zone images are color-graded to match the site palette:
 **Graphite (`#15171C`), Carbon (`#22262E`), Brushed Chrome (`#A9B1BD`), and Signal Orange (`#FF5B1F`)**.
 Zero purple, zero rainbow RGB lighting, zero real game artwork, zero real console/brand logos.
 

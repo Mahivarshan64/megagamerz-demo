@@ -207,7 +207,7 @@ export function createFloatingImages() {
     { passive: true }
   );
 
-  window.addEventListener('noclip:stick-nudge', (ev) => {
+  window.addEventListener('megagamerz:stick-nudge', (ev) => {
     if (ev.detail) {
       stickNudge.x = ev.detail.x || 0;
       stickNudge.y = ev.detail.y || 0;

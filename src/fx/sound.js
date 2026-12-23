@@ -4,7 +4,7 @@
  * Persists user preference safely in localStorage.
  */
 
-const STORAGE_KEY = 'noclip_sfx_enabled';
+const STORAGE_KEY = 'megagamerz_sfx_enabled';
 
 let enabled = false;
 let audioCtx = null;

@@ -1,9 +1,9 @@
 {
-  "name": "noclip-esports-lounge",
+  "name": "megagamerz-e-city",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "NOCLIP Esports Lounge — Interactive 3D HUD demo built by IONROOK",
+  "description": "MegaGamerz E-City — Interactive 3D HUD concept demo built by IONROOK",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

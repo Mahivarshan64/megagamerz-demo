@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOCLIP ESPORTS LOUNGE — BASE, HUD CHROME, HEADER, FOOTER, TRANSITIONS
+   MEGAGAMERZ E-CITY — BASE, HUD CHROME, HEADER, FOOTER, TRANSITIONS
    ========================================================================== */
 
 *,
@@ -1298,5 +1298,46 @@ p {
   *::before,
   *::after {
     transition-duration: 120ms !important;
+  }
+}
+
+/* ==========================================================================
+   CONCEPT CREDIT — small fixed tag, bottom-left
+   ========================================================================== */
+.concept-tag {
+  position: fixed;
+  left: 12px;
+  bottom: 10px;
+  z-index: 44;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  color: var(--c-chrome);
+  opacity: 0.6;
+  text-decoration: none;
+}
+
+.concept-tag:hover,
+.concept-tag:focus-visible {
+  opacity: 1;
+}
+
+@media (max-width: 639px) {
+  /* Sit just above the sticky mobile dock instead of underneath it */
+  .concept-tag {
+    bottom: calc(var(--dock-h) + 10px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Tablet header: the longer brand name needs the nav to sit tighter between 768 and 1023px */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .main-nav {
+    gap: var(--s-1);
+  }
+
+  .nav-link {
+    padding-inline: var(--s-3);
+    gap: var(--s-2);
+    white-space: nowrap;
   }
 }
